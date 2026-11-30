@@ -1,1 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Submit an adoption inquiry for your preferred puppy at Paws & Pals.">
+  <title>Inquire About a Puppy | Paws &amp; Pals</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">Paws &amp; Pals</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pups.html">Featured Pups</a></li>
+          <li><a href="process.html">Adoption Process</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Inquire</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <h1>Inquire About a Pup</h1>
+    <p>Fill out the form below to ask questions or start your adoption application.</p>
+
+    <form id="inquiryForm" novalidate>
+      <div>
+        <label for="fullName">Your Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required>
+        <small id="nameError" class="error-msg" aria-live="polite"></small>
+      </div>
+
+      <div>
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+        <small id="emailError" class="error-msg" aria-live="polite"></small>
+      </div>
+
+      <div>
+        <label for="preferredPup">Preferred Pup:</label>
+        <select id="preferredPup" name="preferredPup" required>
+          <option value="">-- Select a Puppy --</option>
+          <option value="Golden Retriever">Pup 1 - Golden Retriever</option>
+          <option value="French Bulldog">Pup 2 - French Bulldog</option>
+          <option value="Beagle">Pup 3 - Beagle</option>
+        </select>
+        <small id="pupError" class="error-msg" aria-live="polite"></small>
+      </div>
+
+      <div>
+        <label for="message">Tell Us About Your Home (Optional):</label>
+        <textarea id="message" name="message" rows="4"></textarea>
+      </div>
+
+      <button type="submit">Submit Inquiry</button>
+      <p id="formSuccess" class="success-msg" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Paws &amp; Pals. Committed to ethical and responsible puppy placement.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("inquiryForm");
+    const nameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const pupSelect = document.getElementById("preferredPup");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const pupError = document.getElementById("pupError");
+    const formSuccess = document.getElementById("formSuccess");
+
+    function validateName() {
+      const val = nameInput.value.trim();
+      if (val.length < 2) {
+        nameError.textContent = "Please enter your full name (at least 2 characters).";
+        return false;
+      }
+      nameError.textContent = "";
+      return true;
+    }
+
+    function validateEmail() {
+      const val = emailInput.value.trim();
+      if (!val.includes("@") || !val.includes(".")) {
+        emailError.textContent = "Please enter a valid email address.";
+        return false;
+      }
+      emailError.textContent = "";
+      return true;
+    }
+
+    function validatePup() {
+      if (pupSelect.value === "") {
+        pupError.textContent = "Please select a preferred puppy.";
+        return false;
+      }
+      pupError.textContent = "";
+      return true;
+    }
+
+    // Show errors before submission as the user interacts
+    nameInput.addEventListener("blur", validateName);
+    emailInput.addEventListener("blur", validateEmail);
+    pupSelect.addEventListener("change", validatePup);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      formSuccess.textContent = "";
+
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      const isPupValid = validatePup();
+
+      if (isNameValid && isEmailValid && isPupValid) {
+        formSuccess.textContent = "Thank you, " + nameInput.value.trim() + "! Your inquiry for the " + pupSelect.value + " has been received.";
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
