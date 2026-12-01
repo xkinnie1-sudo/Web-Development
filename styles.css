@@ -261,3 +261,8 @@ th {
   font-weight: bold;
   margin-top: 12px;
 }
+article img {
+  max-width: 300px;
+  height: auto;
+  border-radius: 8px;
+}
