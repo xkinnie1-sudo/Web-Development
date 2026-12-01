@@ -83,7 +83,7 @@ nav a {
 }
 
 /* Buttons */
-.btn-primary {
+.btn-primary, .cta-btn {
   display: inline-block;
   background-color: #ffffff;
   color: #1e3a5f;
@@ -95,7 +95,7 @@ nav a {
   cursor: pointer;
 }
 
-.btn-primary:hover {
+.btn-primary:hover, .cta-btn {
   background-color: #e2e8f0;
 }
 
